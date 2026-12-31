@@ -91,7 +91,7 @@ input,select{font:600 16px/1.4 Nunito,sans-serif;color:var(--ink);background:#ff
   <h1>Study Dash</h1>
   <div id="levels"></div>
   <div id="opts">
-    <label class="f" for="need">Right answers to try again<select id="need"><option>1<option>2<option>3<option>4<option>5</select></label>
+    <label class="f" for="need">Right answers to try again<select id="need"><option>3<option>4<option>5</select></label>
     <label class="f" for="way">Question shows<select id="way"><option value="t">The word<option value="d">The definition<option value="m">A mix of both</select></label>
     <label class="f" for="kind">Answer by<select id="kind"><option value="c">Tapping a choice<option value="w">Typing the word</select></label>
   </div>
@@ -211,6 +211,7 @@ const LEVELS=[
 const $=id=>document.getElementById(id);
 let db={m:{},need:'3',way:'t',kind:'c',best:[0,0,0],sound:true};
 try{db={...db,...JSON.parse(localStorage.getItem('studydash-isee'))}}catch{}
+if(!(+db.need>=3))db.need='3'; // never fewer than 3
 const keep=()=>{try{localStorage.setItem('studydash-isee',JSON.stringify(db))}catch{}};
 
 // ---------- Screens ----------
